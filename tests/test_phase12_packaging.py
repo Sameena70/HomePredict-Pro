@@ -29,10 +29,39 @@ def test_packaged_artifacts_and_checksum_verify() -> None:
     assert pipeline is not None
 
 
+def _sample_input_df(n: int = 5) -> pd.DataFrame:
+    return pd.DataFrame(
+        [
+            {
+                "GrLivArea": 1710 + i * 100,
+                "LotArea": 8450 + i * 500,
+                "OverallQual": 7,
+                "OverallCond": 5,
+                "YearBuilt": 2003,
+                "YearRemodAdd": 2003,
+                "TotalBsmtSF": 856,
+                "GarageCars": 2,
+                "FullBath": 2,
+                "TotRmsAbvGrd": 8,
+                "YrSold": 2008,
+                "HalfBath": 1,
+                "BsmtFullBath": 1,
+                "BsmtHalfBath": 0,
+                "Neighborhood": "CollgCr",
+                "HouseStyle": "2Story",
+                "KitchenQual": "Gd",
+                "ExterQual": "Gd",
+                "Foundation": "PConc",
+                "MSZoning": "RL",
+            }
+            for i in range(n)
+        ]
+    )[REQUIRED_RAW_INPUT_FEATURES]
+
+
 def test_predict_sale_price_valid_and_finite() -> None:
     root = _project_root()
-    df = pd.read_csv(root / "data" / "processed" / "cleaned_dataset.csv", keep_default_na=False)
-    sample = df[REQUIRED_RAW_INPUT_FEATURES].head(5)
+    sample = _sample_input_df(5)
 
     res = predict_sale_price(sample, root / "models")
     assert res["unit"] == "USD"
@@ -43,8 +72,7 @@ def test_predict_sale_price_valid_and_finite() -> None:
 def test_validate_input_rejects_missing_and_extra_columns() -> None:
     root = _project_root()
     _, _, schema = load_packaged_model(root / "models", verify_checksum=True)
-    df = pd.read_csv(root / "data" / "processed" / "cleaned_dataset.csv", keep_default_na=False)
-    sample = df[REQUIRED_RAW_INPUT_FEATURES].head(2)
+    sample = _sample_input_df(2)
 
     with pytest.raises(ValueError, match="Missing required feature columns"):
         validate_input_dataframe(sample.drop(columns=["GrLivArea"]), schema)

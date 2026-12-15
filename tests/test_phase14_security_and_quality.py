@@ -6,19 +6,36 @@ from pathlib import Path
 from unittest.mock import patch
 
 import joblib
-import pandas as pd
 from fastapi.testclient import TestClient
 
 from homepredict.api.main import app
-from homepredict.models.packaging import REQUIRED_RAW_INPUT_FEATURES
 
 client = TestClient(app)
 
 
 def _sample_record() -> dict[str, object]:
-    root = Path(__file__).resolve().parent.parent
-    df = pd.read_csv(root / "data" / "processed" / "cleaned_dataset.csv", keep_default_na=False)
-    return df[REQUIRED_RAW_INPUT_FEATURES].iloc[0].to_dict()
+    return {
+        "GrLivArea": 1710,
+        "LotArea": 8450,
+        "OverallQual": 7,
+        "OverallCond": 5,
+        "YearBuilt": 2003,
+        "YearRemodAdd": 2003,
+        "TotalBsmtSF": 856,
+        "GarageCars": 2,
+        "FullBath": 2,
+        "TotRmsAbvGrd": 8,
+        "YrSold": 2008,
+        "HalfBath": 1,
+        "BsmtFullBath": 1,
+        "BsmtHalfBath": 0,
+        "Neighborhood": "CollgCr",
+        "HouseStyle": "2Story",
+        "KitchenQual": "Gd",
+        "ExterQual": "Gd",
+        "Foundation": "PConc",
+        "MSZoning": "RL",
+    }
 
 
 def test_api_rejects_nan_infinity_and_empty_body() -> None:
