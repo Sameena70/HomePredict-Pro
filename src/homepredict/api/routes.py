@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 import numpy as np
 import pandas as pd
 from fastapi import APIRouter
+from fastapi.responses import HTMLResponse
 
 from homepredict.api.config import settings
 from homepredict.api.dependencies import get_model_bundle
@@ -21,8 +22,15 @@ from homepredict.api.schemas import (
     PropertyFeaturesRequest,
     RootResponse,
 )
+from homepredict.api.ui import DASHBOARD_HTML
 
 router = APIRouter()
+
+
+@router.get("/ui", response_class=HTMLResponse, tags=["UI"])
+def dashboard() -> HTMLResponse:
+    """Serve the interactive HomePredict Pro web dashboard."""
+    return HTMLResponse(content=DASHBOARD_HTML)
 
 
 @router.get("/", response_model=RootResponse, tags=["General"])
