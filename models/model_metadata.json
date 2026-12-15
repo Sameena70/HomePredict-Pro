@@ -1,0 +1,74 @@
+{
+  "project_name": "HomePredict Pro",
+  "selected_model": {
+    "name": "Polynomial_Deg2_Ridge",
+    "version": "1.0.0",
+    "status": "selected",
+    "artifact_filename": "homepredict_polynomial_ridge_v1.joblib",
+    "artifact_sha256": "93e7b29aa6bb8576f01acc0e8851c6c771f48ca92de3d7e8a91daa1d02e114e6",
+    "hyperparameters": {
+      "degree": 2,
+      "poly_features": [
+        "GrLivArea",
+        "TotalBsmtSF",
+        "OverallQual"
+      ],
+      "alpha": 10.0
+    },
+    "log_transformed_features": [
+      "GrLivArea",
+      "LotArea",
+      "TotalBsmtSF",
+      "TotalLivingAndBsmtSF"
+    ],
+    "engineered_features": [
+      "TotalLivingAndBsmtSF",
+      "HouseAgeAtSale",
+      "YearsSinceRemod",
+      "TotalBathrooms",
+      "HasGarage"
+    ],
+    "phase11_cv_metrics": {
+      "cv_rmse_mean": 30787.19,
+      "cv_rmse_std": 4853.86,
+      "cv_r2_mean": 0.8393,
+      "cv_r2_std": 0.0403
+    },
+    "phase11_test_metrics": {
+      "rmse": 32782.0,
+      "mae": 18999.98,
+      "r2": 0.8599
+    }
+  },
+  "baseline_model": {
+    "name": "MLR_Baseline",
+    "version": "1.0.0",
+    "status": "baseline",
+    "artifact_filename": "homepredict_mlr_baseline_v1.joblib",
+    "artifact_sha256": "150608fb90d5a0a8a2650ccf4957fc78598d0dfcf997cca981f8793a814220f9",
+    "phase7_test_metrics": {
+      "rmse": 32870.0,
+      "r2": 0.8591
+    }
+  },
+  "dataset": {
+    "name": "Ames Housing (OpenML house_prices v1)",
+    "target": "SalePrice",
+    "target_unit": "USD",
+    "total_rows": 1460,
+    "train_rows": 1168,
+    "holdout_test_rows": 292,
+    "test_size": 0.2,
+    "random_state": 42,
+    "holdout_used_for_fitting": false
+  },
+  "environment": {
+    "python_version": "3.13.2",
+    "scikit_learn_version": "1.10.0",
+    "pandas_version": "3.1.2",
+    "numpy_version": "2.5.5",
+    "joblib_version": "1.6.0"
+  },
+  "training_timestamp_utc": "2026-12-14T18:52:57.715544+00:00",
+  "security_note": "Load joblib artifacts only from trusted project builds."
+}

@@ -1,0 +1,56 @@
+name: HomePredict Pro CI
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-and-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Dependency consistency check
+        run: python -m pip check
+
+      - name: Ruff lint
+        run: python -m ruff check .
+
+      - name: Ruff format check
+        run: python -m ruff format --check .
+
+      - name: Run Pytest with coverage
+        run: python -m pytest --cov=src/homepredict --cov-report=term-missing -v
+
+      - name: Verify model artifacts
+        run: python scripts/verify_model_artifacts.py
+
+      - name: Verify raw and processed data (when available)
+        if: hashFiles('data/raw/ames_housing_raw.csv') != ''
+        run: |
+          python scripts/verify_dataset.py
+          python scripts/verify_preprocessing.py
+
+      - name: Build Docker image and run health smoke test
+        run: |
+          docker build -t homepredict-pro:ci .
+          docker run -d --name hp-ci -p 8000:8000 homepredict-pro:ci
+          sleep 5
+          python -c "import urllib.request; print(urllib.request.urlopen('http://localhost:8000/health').read().decode())"
+          docker stop hp-ci

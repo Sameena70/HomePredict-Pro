@@ -1,0 +1,7 @@
+{
+  "selected_artifact": "homepredict_polynomial_ridge_v1.joblib",
+  "baseline_artifact": "homepredict_mlr_baseline_v1.joblib",
+  "metadata_file": "model_metadata.json",
+  "schema_file": "feature_schema.json",
+  "checksums_file": "checksums.sha256"
+}

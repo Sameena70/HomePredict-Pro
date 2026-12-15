@@ -1,0 +1,55 @@
+{
+  "required_features": [
+    "GrLivArea",
+    "LotArea",
+    "OverallQual",
+    "OverallCond",
+    "YearBuilt",
+    "YearRemodAdd",
+    "TotalBsmtSF",
+    "GarageCars",
+    "FullBath",
+    "TotRmsAbvGrd",
+    "YrSold",
+    "HalfBath",
+    "BsmtFullBath",
+    "BsmtHalfBath",
+    "Neighborhood",
+    "HouseStyle",
+    "KitchenQual",
+    "ExterQual",
+    "Foundation",
+    "MSZoning"
+  ],
+  "numerical_features": [
+    "GrLivArea",
+    "LotArea",
+    "OverallQual",
+    "OverallCond",
+    "YearBuilt",
+    "YearRemodAdd",
+    "TotalBsmtSF",
+    "GarageCars",
+    "FullBath",
+    "TotRmsAbvGrd",
+    "YrSold",
+    "HalfBath",
+    "BsmtFullBath",
+    "BsmtHalfBath"
+  ],
+  "categorical_features": [
+    "Neighborhood",
+    "HouseStyle",
+    "KitchenQual",
+    "ExterQual",
+    "Foundation",
+    "MSZoning"
+  ],
+  "extra_columns_policy": "reject",
+  "unknown_categories_policy": "ignore (encoded as all zeros)",
+  "output": {
+    "target": "SalePrice",
+    "unit": "USD",
+    "must_be_finite": true
+  }
+}
