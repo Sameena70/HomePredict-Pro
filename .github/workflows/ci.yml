@@ -51,6 +51,15 @@ jobs:
         run: |
           docker build -t homepredict-pro:ci .
           docker run -d --name hp-ci -p 8000:8000 homepredict-pro:ci
-          sleep 5
-          python -c "import urllib.request; print(urllib.request.urlopen('http://localhost:8000/health').read().decode())"
+          python -c "
+          import time, urllib.request
+          for i in range(30):
+              try:
+                  print(urllib.request.urlopen('http://localhost:8000/health', timeout=2).read().decode())
+                  break
+              except Exception:
+                  time.sleep(1)
+          else:
+              raise SystemExit('Health check timed out')
+          "
           docker stop hp-ci
