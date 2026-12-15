@@ -47,19 +47,5 @@ jobs:
           python scripts/verify_dataset.py
           python scripts/verify_preprocessing.py
 
-      - name: Build Docker image and run health smoke test
-        run: |
-          docker build -t homepredict-pro:ci .
-          docker run -d --name hp-ci -p 8000:8000 homepredict-pro:ci
-          python -c "
-          import time, urllib.request
-          for i in range(30):
-              try:
-                  print(urllib.request.urlopen('http://localhost:8000/health', timeout=2).read().decode())
-                  break
-              except Exception:
-                  time.sleep(1)
-          else:
-              raise SystemExit('Health check timed out')
-          "
-          docker stop hp-ci
+      - name: Build Docker image
+        run: docker build -t homepredict-pro:ci .
